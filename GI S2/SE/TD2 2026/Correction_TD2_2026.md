@@ -363,6 +363,7 @@ Effet sur l'ordre:
 ## Version DS express adaptee au style du prof (QCM, 4 choix)
 
 Pattern cible (style prof):
+
 - Question indirecte, pas de formulation scolaire directe
 - Pieges de mots (`pret`/`admis`, `fini`/`bloque`, `pere`/`fils`)
 - QCM 4 choix, souvent avec 2 choix proches
@@ -370,6 +371,7 @@ Pattern cible (style prof):
 ### Bloc A - Concepts generaux processus/fork
 
 1. Quand un processus se duplique, le pere recupere:
+
 - A) 0
 - B) le PID du fils
 - C) son propre PID
@@ -378,6 +380,7 @@ Pattern cible (style prof):
   - Bonne reponse: B)
 
 2. Si la creation d'un processus echoue, la valeur de retour de l'appel est en general:
+
 - A) 0
 - B) 1
 - C) -1
@@ -386,6 +389,7 @@ Pattern cible (style prof):
   - Bonne reponse: C)
 
 3. Deux processus issus d'une duplication s'executent:
+
 - A) forcement dans un ordre fixe
 - B) selon la decision de l'ordonnanceur
 - C) toujours fils puis pere
@@ -397,6 +401,7 @@ Pattern cible (style prof):
 
 4. Exemple: `printf("A"); fork(); printf("B");`
    Le nombre de `B` affiche est:
+
 - A) 1
 - B) 2
 - C) 3
@@ -406,6 +411,7 @@ Pattern cible (style prof):
 
 5. Exemple: trois appels `fork()` executes par tous les processus actifs.
    Le nombre final de processus est:
+
 - A) 4
 - B) 6
 - C) 8
@@ -415,6 +421,7 @@ Pattern cible (style prof):
 
 6. Exemple: `printf("X"); fork(); printf("Y"); fork(); printf("Z");`
    Le nombre de `Z` affiche est:
+
 - A) 2
 - B) 3
 - C) 4
@@ -425,6 +432,7 @@ Pattern cible (style prof):
 ### Bloc C - Memoire et etats
 
 7. Apres duplication, modifier une variable dans le fils:
+
 - A) modifie aussi la variable du pere
 - B) ne modifie que la copie du fils
 - C) bloque le pere
@@ -433,6 +441,7 @@ Pattern cible (style prof):
   - Bonne reponse: B)
 
 8. Une variable locale non initialisee avant affichage est:
+
 - A) toujours 0
 - B) toujours -1
 - C) indeterminee
@@ -441,6 +450,7 @@ Pattern cible (style prof):
   - Bonne reponse: C)
 
 9. Le passage "pret -> en execution" depend principalement:
+
 - A) de `printf`
 - B) de l'ordonnanceur
 - C) du `return`
@@ -451,6 +461,7 @@ Pattern cible (style prof):
 ### Bloc D - Synchronisation avec wait
 
 10. Le role principal de `wait` dans le pere est de:
+
 - A) creer un fils
 - B) ralentir volontairement le CPU
 - C) attendre la fin d'un fils
@@ -459,6 +470,7 @@ Pattern cible (style prof):
   - Bonne reponse: C)
 
 11. Sans `wait`, une ligne du pere placee apres un `fork`:
+
 - A) apparait toujours apres la ligne du fils
 - B) apparait toujours avant la ligne du fils
 - C) peut apparaitre avant ou apres la ligne du fils
@@ -467,12 +479,31 @@ Pattern cible (style prof):
   - Bonne reponse: C)
 
 12. Un processus zombie apparait typiquement quand:
+
 - A) le fils se termine et le pere ne recupere pas son statut
 - B) le pere appelle `wait`
 - C) le pere se termine en premier
 - D) aucun `fork` n'est execute
 - Reponse:
   - Bonne reponse: A)
+
+13. Lequel de ces enonces decrit le mieux un processus zombie?
+
+- A) processus en cours d'execution qui consomme beaucoup CPU
+- B) processus termine, encore present dans la table des processus
+- C) processus bloque en attente disque
+- D) processus sans pere et sans PID
+- Reponse:
+  - Bonne reponse: B)
+
+14. Quel mecanisme permet au pere d'eviter l'accumulation de zombies?
+
+- A) `sleep()`
+- B) `kill()` sur lui-meme
+- C) `wait()` / `waitpid()`
+- D) `getpid()`
+- Reponse:
+  - Bonne reponse: C)
 
 ### Grille flash a memoriser
 
@@ -481,3 +512,8 @@ Pattern cible (style prof):
 - Avec `n` duplications globales: total processus `2^n`
 - Sans synchro: ordre d'affichage non deterministe
 - `wait`: synchronise pere/fils et limite les zombies
+
+### A retenir
+
+- Un processus zombie est un processus fils deja termine, mais dont le pere n'a pas encore recupere le statut de fin avec `wait()` ou `waitpid()`.
+- Il n'execute plus de code, mais garde une entree dans la table des processus (PID + statut) tant que le pere ne l'a pas collecte.
